@@ -93,7 +93,7 @@ then Samsung's, then whatever else is installed. There's no engine picker in Set
 speed and pitch all come from that engine's own settings under Android's
 **Settings → Accessibility → Text-to-speech output**.
 
-**Bluetooth only.** Off by default. Turn it on (Settings → Notifications → Read Aloud) and
+**Bluetooth only.** Off by default. Turn it on (Settings → Sound) and
 notifications are only spoken while a Bluetooth audio device is connected — headphones, earbuds, a
 car stereo. Anything arriving while you're disconnected is captured to the Board silently instead.
 The check runs per notification, so unplugging mid-day takes effect immediately.
