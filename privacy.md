@@ -38,7 +38,7 @@ Your rules, notification history, to-do items, reminders and settings are stored
 ## Deleting your data
 
 - Delete single notifications, rules or logs in the app.
-- "Clear captured history" in Settings wipes the notification history at once.
+- "Delete all" in History wipes the captured notifications at once.
 - Uninstalling the app removes everything it stored.
 - Revoking Notification Access stops all reading immediately.
 
