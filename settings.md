@@ -126,6 +126,37 @@ what you have.
 
 ---
 
+## Quiet your apps
+
+For each app Pip-Board plays its own tone for, this screen lists its notification channels and how many
+still make a sound. Tap an app to expand it, then **OPEN** a channel to reach that channel's own Android
+settings and turn its sound off, so Pip-Board's tone plays alone. **ALL OF THIS APP'S SETTINGS** opens
+the app's whole notification page. This screen only reads other apps; it changes nothing in them.
+
+**Pip-Board tone for this app** sets the tone Pip-Board plays for that app. **PICK A SOUND** opens the
+system sound picker (built-in tones and sound files on the phone); the pick plays for new notifications
+and for reminder repeats instead of the app's category tone. **RESET** goes back to the category tone.
+A named person's or group's tone still wins over an app's tone.
+
+---
+
+## Channel control
+
+Optional and off by default. Channel control lets Pip-Board turn off the sound of the apps it plays itself, and
+set a tone on a few apps' notification channels, so you hear one sound instead of two. It changes only
+notification sounds and buzzes, never the notifications themselves, and Pip-Board remembers each original
+sound.
+
+Android only allows these changes after a one-time setup from a computer: with USB debugging allowed and the
+phone connected, run the command shown on the screen once (**COPY COMMAND** copies it). Pip-Board does not
+run it for you. The screen shows whether the setup was found.
+
+**To undo:** turn the switch off first, which puts every original sound back, then run the second command on
+the screen to remove the link. The setup is also offered as an optional last step of the setup walkthrough
+(**Run Setup Again** under About).
+
+---
+
 ## About
 
 Version number, links to this documentation and the privacy policy, **Run Setup Again** (shows the
