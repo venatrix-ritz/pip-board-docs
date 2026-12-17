@@ -33,12 +33,12 @@ Some apps play their own sound next to Pip-Board's tone. Channel control can tur
 
 ## What is stored, and for how long
 
-Your rules, notification history, to-do items, reminders and settings are stored in a private database on your phone. Android backup is turned off for the app. Nothing is kept anywhere else.
+Your rules, notification history, flashcard decks, reminders and settings are stored in a private database on your phone. Android backup is turned off for the app. Nothing is kept anywhere else.
 
 ## Deleting your data
 
 - Delete single notifications, rules or logs in the app.
-- "Delete all" in History wipes the captured notifications at once.
+- The delete-all button on the Board wipes the captured notifications at once. Settings also has **Delete Captured Notifications**.
 - Uninstalling the app removes everything it stored.
 - Revoking Notification Access stops all reading immediately.
 

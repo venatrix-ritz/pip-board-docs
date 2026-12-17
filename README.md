@@ -1,84 +1,97 @@
-# ProBoard
+# Pip-Board
 
-**User guide and documentation.**
+**User guide.**
 
-ProBoard is a notification rules engine for Android with a terminal-style interface.
+Pip-Board is an Android app. You write rules about notifications. When a notification matches a rule, Pip-Board does what the rule says.
 
-Your phone decides what's worth interrupting you for. ProBoard takes that decision back. It watches
-every notification your device posts, matches them against rules you write, and decides what happens
-next — read it aloud, pin it to a board that won't let you forget it, or silently swallow it so
-nothing else reacts.
+**In short**
 
-Everything runs on-device. No accounts, no network calls, no analytics.
+- Pip-Board reads the notifications on your phone.
+- Your rules say what to do: read it aloud, pin it, remind you, play a tone, or do nothing.
+- Everything stays on your phone. There are no accounts, no network access and no analytics.
+- It needs Android 13 or newer.
 
 ---
 
-## Guide
+## How these pages are written
 
-| | |
+- Each page starts with an **In short** box.
+- Steps are numbered. Do them in order.
+- Button names and setting names are in **bold**, exactly as they appear in the app.
+- Words that mean one thing in Pip-Board are listed in the [Glossary](glossary.md).
+
+---
+
+## The pages
+
+| Page | What it covers |
 |---|---|
-| [Getting started](getting-started.md) | Install, permissions, first rule |
-| [Rules](rules.md) | Everything a rule can match on and do |
-| [The Board](board.md) | Board, timeline, pinning, widget |
-| [Read-aloud](read-aloud.md) | TTS options and template syntax |
+| [Getting started](getting-started.md) | Install, permissions, your first rule |
+| [Rules](rules.md) | What a rule can match and what it can do |
+| [The Board](board.md) | Where matched notifications show up, pinning, the widget |
+| [Read aloud](read-aloud.md) | Having notifications spoken, and writing your own wording |
+| [Study](study.md) | Flashcard decks and review |
 | [Settings](settings.md) | Every setting and what it changes |
-| [FAQ](faq.md) | Why didn't my rule fire, and other common questions |
+| [FAQ](faq.md) | Common problems, such as "my rule did not run" |
+| [Glossary](glossary.md) | Short meanings for the words used in these pages |
+| [Privacy policy](privacy.md) | What Pip-Board reads and stores |
 
-If something isn't behaving the way you expect, start with the [FAQ](faq.md) — most surprises come
-down to rule order, the per-rule capture toggles, or a summary notification being filtered out.
+If something does not work, start with the [FAQ](faq.md).
+Most problems come from one of three causes: the order of your rules, a per-rule switch that is off, or a notification type that rules ignore by default.
 
 ---
 
-## What it does
+## What Pip-Board does
 
-**Rules.** Match notifications by app, channel, category, or content — plain text, exact match, or
-regex — and combine those with AND / OR / NOT. When a rule matches, it acts: speak it, pin it,
-remind you about it, or consume it silently.
+**Rules.** A rule matches notifications by app, channel, category or text. You can match plain text, an exact phrase, or a pattern (regex). You can combine matches with AND, OR and NOT.
 
-**Branches.** One rule can fork. Check a condition, do one thing if it's true and another if it
-isn't. Branches are named, and the name follows the notification onto the Board so you can see which
-path it took.
+**Branches.** One rule can have several branches. Each branch checks a condition and does its own action. The branch name appears on the Board, so you can see which one ran.
 
-**Priority.** Rules run in order and the first match wins, so specific rules sit in front of broad
-ones. A rule that only suppresses still counts as a match — it eats the notification so your
-catch-all rules never fire on it.
+**Priority.** Rules run from the highest priority to the lowest. The first rule that matches and acts stops the search. Put specific rules above broad ones.
 
-**The Board.** Everything that matched lands here. Pinned items stay put until you deal with them —
-they survive being swiped out of the system shade, and mirror to a home screen widget.
+**The Board.** Every matched notification is listed here. A pinned notification stays on the Board until you clear it in Pip-Board. A home screen widget shows the same list.
 
-**Read-aloud.** Have notifications spoken to you. Read the fields as-is, or write a template and
-pull out just the part you care about: `Code is {text:\d{6}}` speaks the six digits and nothing else.
+**Read aloud.** Pip-Board can speak a notification. You choose which parts to read, or write your own wording. For example, `Code is {text:\d{6}}` speaks only the six digits.
 
-**Reminders.** Pin something to a repeating reminder — set the interval, the repeat count, the
-sound, and whether it's allowed to nag past a dismissal.
+**Reminders.** A reminder repeats a notification. You set the gap between repeats, how many repeats, the sound, and whether it keeps going after you swipe the original away.
 
-**Hourly chime.** Optional. Spoken time or a configurable duotone beep, with a sleep window so it
-stays quiet overnight.
+**Hourly chime.** Optional. It says the time, or beeps the hour. You can set quiet hours.
+
+**Study.** Flashcard decks. You import cards from a file or paste them. Pip-Board schedules each card for review.
+
+**Tones.** You can pick the sound Pip-Board plays for an app. Use a built-in tone or your own sound file. A screen called **Quiet your apps** shows which apps still play their own sound too.
 
 ---
 
 ## Status
 
-Pre-release. The notification workflow — Board, Rules, History, Settings, and the home screen
-widget — is complete and in daily use.
+Pip-Board is in pre-release.
 
-Tasks and Routines are built but switched off in release builds while they get finished, so this
-guide doesn't cover them. Earlier development builds also carried a Pomodoro timer and a flashcard
-system; both were removed.
+Finished and in daily use:
 
-Requires Android 8.0 or newer.
+- Board, Rules, Settings and the home screen widget
+- Study flashcards
+
+Built but switched off in this release:
+
+- Tasks. The **TASKS\*** tab opens a locked screen.
+
+Removed:
+
+- The Pomodoro timer from early development builds.
 
 ---
 
 ## Privacy
 
-ProBoard doesn't declare a network permission, so it can't phone home even by accident.
-Notification content lives in the app's private storage and nowhere else, and Settings can erase all
-of it whenever you want. Backups go where you put them and contain only your own data.
+- Pip-Board has no network permission, so it cannot send data off your phone.
+- Notification content is kept in the app's private storage.
+- You can erase it at any time in Settings.
+- Backups are saved where you choose. They contain only your own data.
+- There is no analytics, tracking or advertising.
 
-No analytics. No tracking. No ads.
+Full details: [Privacy policy](privacy.md).
 
 ---
 
-*This repository holds documentation only. The app was previously called Pip-Board — hence this
-repository's name.*
+*This repository holds documentation only.*

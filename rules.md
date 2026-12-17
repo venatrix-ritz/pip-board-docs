@@ -1,97 +1,146 @@
 # Rules
 
-A rule — the editor calls it a **policy** — is a trigger, some branches, and a fallback.
+**In short**
+
+- A rule is called a **policy** in the editor. It has a **trigger**, some **branches**, and an optional **ELSE**.
+- The trigger says which apps the rule looks at.
+- Each branch has conditions and an action. The first branch whose conditions all match runs.
+- If no branch matches, the ELSE runs.
+- Rules run from highest priority to lowest. By default, the first rule that matches and acts stops the rest.
+
+---
+
+## What a rule looks like
 
 ```
 > POLICY  "Messages"
 > TRIGGER  app ∈ { Messages }
-  > BRANCH  "Amanda"
-    > MATCH  title is "Amanda"
+  > BRANCH  "Sam"
+    > MATCH  title is "Sam"
     > DO     speak
   > BRANCH  "Work"
     > MATCH  text contains "ticket"
     > DO     remind 15m×3, speaks
 > ELSE
-    > SILENCE
+    > NO ALERT
 ```
 
-The trigger decides which notifications the rule looks at. Branches run in order, and the first one
-whose conditions match wins. If no branch matches, the ELSE runs. Tap a branch's name to rename it, move it up or down, or delete it.
+How to read it:
 
-Each card on the rules list says what its rule does, for example
-`DISCORD · speaks · reminds every 5 min ×3 (no speech)`. Open a rule to change it; its POLICY sheet
-has **duplicate** (opens an unsaved copy named "<name> copy", or "<name> copy 2" and up when that
-name is taken) and **delete policy**. Leaving the editor with unsaved changes asks first: SAVE,
-DISCARD or KEEP EDITING.
+1. **TRIGGER** picks the apps. Here it is one app, Messages.
+2. Branches are checked in order. The first branch whose conditions match wins.
+3. If no branch matches, the **ELSE** runs.
 
-A new rule starts from a preset: **speak everything from an app** and **silence an app** (both at
-priority -100, so specific rules for the same app get first look), **speak only from a person**,
-**remind me until I deal with it** (speaks, every 15 min until handled, pinned), or **blank**.
-To start from a real notification, long-press it on the board's policy view so it is the only one
-selected, then tap **new rule from this** (⊕): the rule opens with that app, named "<app> Policy"
-(or "<app> Policy 2" and up when a rule already has that name), and a branch that speaks
-notifications with that title.
+To change a branch, tap its name. You can rename it, move it up or down, or delete it.
+
+### The rules list
+
+At the top of the list you see how many policies you have, how many are active, and how many matches they have made.
+
+Each card says what its rule does. For example:
+
+`DISCORD · speaks · reminds every 5 min ×3 (no speech)`
+
+Tap a card to open the rule. The **POLICY** sheet has these items:
+
+- **duplicate**: opens an unsaved copy named "<name> copy". If that name is taken, it is "<name> copy 2", then "copy 3", and so on.
+- **delete policy**
+- **enabled**: a switch for the whole rule.
+- **advanced**: the capture switches (see [Per-rule capture switches](#per-rule-capture-switches)).
+
+A **CHECKS** list under the branches warns you about problems it can see:
+
+- A branch with no conditions. It matches everything, so the steps after it can never run.
+- An earlier rule that already claims the same apps. Your rule can never run.
+- A catch-all rule left at the default priority.
+
+If you leave the editor with unsaved changes, Pip-Board asks first. You can choose **SAVE**, **DISCARD** or **KEEP EDITING**.
+
+### Start a new rule
+
+Tap **ADD RULE**. A sheet called **START FROM** offers these presets:
+
+| Preset | What you get |
+|---|---|
+| **speak everything from an app** | Reads app name, title and text. Priority -100, so specific rules for the same app are checked first. |
+| **silence an app** | No alert for that app. Priority -100. |
+| **speak only from a person** | One branch that reads aloud when the title matches a name. |
+| **remind me until I deal with it** | Speaks, repeats every 15 minutes, and stays pinned until you handle it. |
+| **blank** | Empty rule. |
+
+You can also start from a real notification:
+
+1. On the Board, in DATA STREAM, long-press the notification so it is the only one selected.
+2. Tap **new rule from this** (⊕).
+3. The rule opens with that app. It is named "<app> Policy" ("<app> Policy 2" and up if the name is taken). It has one branch that speaks notifications with that title.
 
 ---
 
 ## Triggers
 
-The trigger is an app filter. Pick one or more apps; leave it empty to match every app.
+The trigger is a list of apps.
 
-An empty trigger plus a broad branch is how you write a catch-all rule — see
-[priority](#priority-and-order) for how to keep it from eating everything.
+- Pick one or more apps.
+- Leave it empty to match every app.
+
+An empty trigger plus a broad branch makes a catch-all rule. See [Priority and order](#priority-and-order) to keep a catch-all from blocking your other rules.
 
 ---
 
 ## Conditions
 
-Each branch holds one or more conditions. All of them must be true for the branch to match.
+A branch holds one or more conditions. **All of them must be true** for the branch to match.
 
 ### Content
 
-Matches text in the notification. Choose which fields to look at:
+This condition looks at the text of the notification. You choose which fields to look at:
 
 | Field | What it usually holds |
 |---|---|
-| Title | Sender name, subject line, app-defined heading |
-| Text | The message body — the main line you see |
-| Subtext | Secondary line: account name, folder, category |
+| Title | Sender name, subject line, or a heading set by the app |
+| Text | The message body. This is the main line you see. |
+| Subtext | A second line. For example an account name, folder or category. |
 | Big text | The expanded body, when the notification has one |
 
-Title and text are checked by default. Three matching modes, all **case-insensitive**:
+Title and text are checked by default.
 
-- **Contains** — plain substring. The default.
-- **Exact** — the whole field must equal your query.
-- **Regex** — full regular expression. A pattern that fails to compile simply never matches rather
-  than breaking the rule, so a typo makes a condition go quiet rather than crash anything.
+There are three matching modes. All of them ignore upper and lower case.
 
-A condition passes if *any* of its selected fields match, so ticking title and text means "either
-one contains this".
+- **Contains**: the field includes your text. This is the default.
+- **Exact**: the whole field must equal your text.
+- **Regex**: a full regular expression (a text pattern). If the pattern is not valid, it never matches. The rule keeps working and nothing crashes.
 
-Any condition can be **negated**, turning "contains" into "does not contain". This is how you write
-an ignore rule: match the app, negate a content condition, and the branch fires for everything
-*except* what you named.
+A condition passes if **any** selected field matches. If you tick title and text, either one may contain your text.
+
+**Negate** turns "contains" into "does not contain". To ignore one kind of message: match the app, negate a content condition, and the branch runs for everything except what you named.
 
 ### Channel
 
-Matches the notification channel the app posted to — the same channels you see under an app's
-notification settings. Useful when an app is well-behaved enough to separate its own traffic, since
-channels are stable in a way that message text isn't.
+This condition matches the notification channel the app posted to. Channels are the groups you see in an app's Android notification settings.
+
+Channels are stable. Message text changes, but the channel name usually does not. Use this when an app separates its own traffic into channels.
 
 ### Category
 
-Matches Android's own classification: message, email, alarm, call, transport, and so on. Apps set
-this themselves and many get it wrong or leave it blank, so treat it as a hint, not a guarantee.
+This condition matches Android's own label for the notification, such as message, email, alarm, call or transport.
 
-### AND / OR / NOT
+Apps set the category themselves. Many leave it blank or set it wrongly. Treat it as a hint, not a promise.
 
-Conditions can nest. Group several into an AND (all must match) or an OR (any may match), and wrap
-anything in a NOT to invert it.
+### AND, OR and NOT
 
-To match one of several senders, open a match and use **or also**: the match becomes
-`title contains any of: Sender · Colleague · Shop`, with ✕ on each extra name. Two branches that do
-exactly the same thing, each with one such match, can be joined from the lower one's BRANCH sheet
-(**merge into "…"**); the merged branch keeps the upper one's name.
+Conditions can be nested.
+
+- **AND**: all of the group must match.
+- **OR**: any one of the group may match.
+- **NOT**: reverses a condition.
+
+To match one of several senders:
+
+1. Open a match.
+2. Tap **or also** and add another name.
+3. The match then reads `title contains any of: Sender · Colleague · Shop`. Each extra name has a ✕ to remove it.
+
+To join two branches that do the same thing, open the lower branch's **BRANCH** sheet and tap **merge into "…"**. The merged branch keeps the upper branch's name.
 
 ---
 
@@ -99,47 +148,50 @@ exactly the same thing, each with one such match, can be joined from the lower o
 
 ### Read aloud
 
-Speaks the notification. Choose which fields get read, or write a template to control the wording
-exactly — see [Read-aloud](read-aloud.md).
+Speaks the notification. You choose which fields to read, or write your own wording. See [Read aloud](read-aloud.md).
 
 ### Remind
 
-Pins the notification and re-alerts on a schedule.
+Pins the notification and alerts again on a schedule.
 
-| Option | Meaning |
+| Option | What it means |
 |---|---|
-| Interval | Minutes between repeats |
-| Max repeats | How many times before it gives up — set it to 0 to repeat until you deal with it (the DO line says "until handled") |
-| Sound | Custom sound, or silent |
-| Vibration | Named vibration pattern |
-| Says | **same as alert** (the default for a new reminder: the reminder reads what the first alert reads, and follows it when that changes; if the alert doesn't speak, it reads the app name, title and text), **custom** (its own read-aloud settings), or **nothing** |
-| Persistent | Survives being swiped away — it comes back until you deal with it in ProBoard |
+| **every (min)** | Minutes between repeats |
+| **repeats** | How many repeats before it stops. Set **0** to repeat until you deal with it. The DO line then says "until handled". |
+| **pick tone** | The sound for each repeat, or **silent** |
+| **vibration** | A named vibration pattern |
+| **says** | What the reminder speaks. See below. |
+| **keep pinned** | The reminder survives being swiped away. It comes back until you deal with it in Pip-Board. |
 
-The collapsed DO / ELSE line spells the reminder out, for example `speak · remind 5m×3, speaks, pinned`
-or `remind 5m×3, no speech`. A `!!` in front of it marks a reminder that rings without speaking
-while the alert itself speaks, or one that is silent and says nothing; the Actions sheet says which.
+**says** has three choices:
 
-On the debug build the Actions sheet also shows what the alert and its reminder will say, as
-`will say: "…"`, built from the newest captured notification that branch would claim, so a
-wording change shows its effect before you save.
-**▶ try it** plays that line through the same audio queue as a real alert, and **▶ try the reminder**
-plays the reminder's tone, vibration and speech. Both follow your speech settings, so with
-Bluetooth-only on they stay quiet until Bluetooth audio is connected.
+- **same as alert** (the default for a new reminder): the reminder reads what the first alert reads, and follows it when you change it. If the first alert does not speak, the reminder reads the app name, title and text.
+- **custom**: the reminder has its own read-aloud settings.
+- **nothing**: the reminder does not speak.
 
-Persistent reminders are the reason the app exists. A normal notification is gone the moment you
-brush it off the lock screen; a persistent one isn't.
+The collapsed DO or ELSE line shows the reminder in short form. For example:
 
-### Silence
+- `speak · remind 5m×3, speaks, pinned`
+- `remind 5m×3, no speech`
 
-Consumes the notification and does nothing else.
+A `!!` before the line is a warning. It means one of two things:
 
-This isn't the same as having no action. A branch that silences still **counts as a match**, which
-stops rule evaluation — so lower-priority and catch-all rules never see that notification. It's how
-you carve one sender out of a broad rule:
+- the reminder makes sound without speaking while the first alert does speak, or
+- the reminder is silent and also says nothing.
+
+The Actions sheet says which one.
+
+A normal notification disappears when you swipe it away. A persistent reminder does not. That is the main reason Pip-Board exists.
+
+### No alert (silence)
+
+Pip-Board does nothing with the notification. There is no speech, pin or reminder. The original notification stays where it is.
+
+This is different from having no action. A branch with **no alert** still **counts as a match**. That stops the search, so lower-priority rules and catch-all rules never see that notification. You can use this to carve one sender out of a broad rule:
 
 ```
 > POLICY  "Email"          priority 0
-  > BRANCH "Newsletters"  → SILENCE
+  > BRANCH "Newsletters"  → NO ALERT
   > ELSE                  → read aloud
 ```
 
@@ -147,62 +199,54 @@ you carve one sender out of a broad rule:
 
 ## Priority and order
 
-Every rule has a **priority**. Rules evaluate from highest to lowest, and by default the first rule
-that matches stops the rest from running.
+Every rule has a **priority** number. Rules are checked from the highest number to the lowest.
 
-The convention that keeps this manageable:
+By default, the first rule that matches and acts stops the search.
 
-- Specific rules — one sender, one keyword — stay at the default priority of **0**.
-- Catch-all rules that match a whole app with no content condition go to **-100** so they always
-  evaluate last.
+Follow this habit:
 
-Without that, two rules at the same priority break the tie by internal ID, which is effectively
-creation order — meaning a broad rule you made early will silently shadow a specific rule you made
-later. If a rule that looks correct never fires, this is the first thing to check.
+- Specific rules (one sender, one keyword) stay at the default priority, **0**.
+- Catch-all rules (a whole app, no content condition) get priority **-100**. They are checked last.
 
-A rule that matches but resolves to no actual action is skipped and doesn't stop evaluation, so an
-empty branch won't accidentally swallow a notification.
+**Why this matters.** Two rules with the same priority are ordered by their internal ID. That is the order you created them in. A broad rule that you made early can block a specific rule that you made later, with no warning. If a rule looks right but never runs, check this first.
+
+A rule that matches but ends up with no real action is skipped. It does not stop the search. An empty branch cannot swallow a notification by accident.
 
 ---
 
-## Per-rule capture toggles
+## Per-rule capture switches
 
-Three switches on each policy, under **advanced** in its POLICY sheet, control whether it's even allowed to see certain classes of
-notification. All three default to **off**.
+Each rule has four switches. They are under **advanced** in its POLICY sheet. They decide whether the rule is allowed to see certain kinds of notification. **All four are off by default.**
 
-| Toggle | Off (default) | On |
+| Switch | Off (default) | On |
 |---|---|---|
-| Capture ongoing | Ignores ongoing notifications | Sees media players, navigation, downloads, foreground services |
-| Capture silent | Ignores low-importance notifications | Sees anything the system marked silent |
-| Capture summaries | Ignores group summaries | Sees the "N new messages" roll-up headers |
+| **Capture ongoing** | Ignores ongoing notifications | Sees media players, navigation, downloads and foreground services |
+| **Capture silent** | Ignores low-importance notifications | Sees anything Android marked as silent |
+| **Capture summaries** | Ignores group summaries | Sees roll-up headers such as "5 new messages" |
+| **Capture loading bar** | Ignores notifications that show a progress bar | Sees downloads and other progress notifications |
 
-These exist because those three categories generate enormous noise. Media players repost every few
-seconds; group summaries carry no real content of their own.
+These kinds of notification are noisy. Media players repost every few seconds. Group summaries have no real content of their own.
 
 ### Empty summaries are always dropped
 
-One case ignores the toggle entirely: a group summary carrying no content of its own — no per-item
-lines, nothing but an app name or an account address — is discarded no matter what **Capture
-summaries** is set to.
+One case ignores the **Capture summaries** switch. A group summary that has no content of its own is always dropped. It has no per-item lines. It holds only an app name or an account address.
 
-There's nothing to read out. Before this was filtered, such notifications would match a rule and
-get spoken as just the app's name.
+There is nothing useful to read from it. Before this filter existed, such a notification could match a rule and be spoken as just the app name.
 
 ---
 
 ## Repeats
 
-Apps repost the same notification constantly — on every message in a thread, on every progress
-update, sometimes on a timer. ProBoard filters those so a rule doesn't fire over and over for one
-event.
+Apps post the same notification many times. They do it for every message in a thread, and for every progress update. Pip-Board filters these so that a rule does not run again and again for one event.
 
-A repost is treated as the same event when its content fingerprint is unchanged. In that case the
-Board entry updates, but actions don't re-fire and the rule's match count doesn't increase. Change
-the content — a new message in the thread — and it counts as a new event.
+How it decides:
 
-Two additional guards catch reposts the fingerprint comparison alone would miss: a one-second
-window that absorbs rapid-fire updates, and a longer-lived record that recognises a repeat even if
-the notification's identity shifts between posts.
+- A repost with unchanged content counts as the **same event**. The Board entry updates. Actions do not run again. The rule's match count does not go up.
+- A repost with changed content counts as a **new event**. A new message in the thread is an example.
 
-Note that clearing a notification from the system shade counts as dealing with it — the next repost
-after that is a fresh event and will act normally.
+Two more guards catch reposts that the content check would miss:
+
+- A **one-second window** that absorbs rapid updates.
+- A **23-hour record** that recognises a repeat even if the notification's identity changes between posts.
+
+Clearing a notification from the Android notification shade counts as dealing with it. The next repost after that is a fresh event. It acts normally.
