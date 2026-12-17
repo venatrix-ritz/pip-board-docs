@@ -1,103 +1,135 @@
 # The Board
 
-Everything a rule matched lands on the Board. It's the app's main screen and the reason it's called
-ProBoard rather than a notification filter.
+**In short**
+
+- The Board is the main screen. Every notification that matched a rule is listed here.
+- It has two tabs: **TIMELINE** (today's activity) and **DATA STREAM** (what is still open).
+- A **pinned** entry stays until you clear it in Pip-Board. Swiping the original notification away does not clear it.
+- A widget on your home screen shows the same list.
 
 ---
 
-## How it's organised
+## How the Board is organised
 
-The Board doesn't show a flat list. It groups by **policy**, then by **branch** inside that policy:
+The Board groups entries in two levels:
+
+1. By **policy**. A policy is a rule.
+2. By **branch**, inside that policy.
+
+Here is an example:
 
 ```
 ▼ Email Policy                              ← the rule that matched
-    ▼ Amanda                                ← the branch that matched
+    ▼ Sam                                   ← the branch that matched
         Are you home yet              8:14 PM
         Bringing dinner               8:31 PM
-    ▼ Default                               ← no named branch matched
+    ▼ Default route                         ← no named branch matched
         Receipt from Stripe           7:05 PM
 ▼ Calendar Policy
-    ▼ Default
+    ▼ Default route
         Lock the door                 8:00 PM
 ```
 
-Tap a policy or branch header to collapse or expand it.
+Tap a policy or branch name to collapse it or open it.
 
-Entries with no branch name group under **Default**. That's what you'll see when a rule matched
-through its fallback rather than a named branch, so it's a quick way to spot rules that are catching
-more than you intended.
+Entries with no branch name go under **DEFAULT ROUTE**. This happens when the rule matched through its fallback. If you see a lot of entries here, a rule may be catching more than you meant it to.
 
-### Ordering
+### Order
 
-Both levels sort the same way: **anything pinned floats to the top**, and within that, most recent
-first. A policy with a pinned entry anywhere inside it outranks one without, so the things that are
-still demanding attention stay at the top of the screen rather than being pushed down by newer
-noise.
+Both levels use the same order:
+
+1. Pinned entries come first.
+2. Then the most recent entries.
+
+A policy that has a pinned entry anywhere inside it goes above a policy without one.
 
 ---
 
 ## The two tabs
 
-The Board screen has two views over the same captured data.
+The Board opens on **TIMELINE**. Tap **DATA STREAM** to switch.
 
-**DATA STREAM** is what's still live — everything not yet dismissed, grouped by policy and branch as
-above. This is the working surface, and what the widget mirrors.
+### TIMELINE
 
-**TIMELINE** is today's activity, dismissed or not, bucketed by **hour and app**. Rather than listing
-every notification individually it shows each app's activity per hour with a count, and how many of
-those were pinned — so a chatty group thread reads as one entry with a number on it instead of forty
-rows.
+- It shows today's activity, whether or not you dismissed it.
+- It groups entries by hour and by app. Each line shows a count and how many of those were pinned.
+- A busy group chat appears as one line with a number, not forty lines.
+- It covers today only. It resets at midnight.
+- Dismissing an entry does not remove it from the timeline. Only **Delete all** does (see below).
 
-The timeline covers today only and rolls over at midnight. Dismissing something removes it from
-DATA STREAM but never from the timeline, so the timeline stays an honest record of what arrived.
+### DATA STREAM
+
+- It shows everything that is not yet dismissed, grouped by policy and branch as described above.
+- It shows up to the 200 newest entries.
+- The home screen widget shows this list.
 
 ---
 
 ## Pinning
 
-A pinned entry is one whose rule attached a **persistent** reminder. Pinning isn't a manual action —
-it's a property of the rule that caught the notification, set on the reminder effect.
+A pinned entry is one where the rule has a **persistent** reminder. You do not pin by hand. The rule decides.
 
-The important part: clearing the underlying notification from the system shade doesn't clear the
-pin. Ordinary notifications vanish the moment you swipe them away, whether or not you actually dealt
-with them. A pin doesn't — it stays on the Board and keeps re-alerting on its schedule until you
-clear it inside ProBoard.
+What pinning does:
 
-Pinned entries are marked with a pin icon, and the header of any group containing one carries the
-icon too, so you can see there's something outstanding inside a collapsed group.
+- Swiping the original notification away does **not** remove the pin.
+- The entry stays on the Board.
+- It keeps alerting you on its schedule until you clear it in Pip-Board.
 
-Anything not pinned behaves normally: dismiss the source notification and it leaves the Board.
+Pinned entries show a pin icon. A collapsed group that contains a pinned entry also shows the icon. This tells you that something is still open inside it.
+
+An entry that is not pinned behaves normally. When you dismiss the original notification, the entry leaves the Board.
 
 ---
 
 ## Selecting and clearing
 
-**Long-press** an entry to select it. Once anything is selected, a plain tap adds or removes others,
-so you can pick off several at once without long-pressing each one.
+### Open an entry
 
-With a selection active, the toolbar offers:
+Tap an entry to expand it. An expanded entry has these buttons:
 
-| Action | Effect |
+- **COPY** copies its text.
+- **CLEAR** stops its reminders and dismisses it. It appears on entries in DATA STREAM.
+
+### Select entries
+
+1. **Long-press** an entry. It becomes selected.
+2. Tap other entries to add or remove them. You do not need to long-press each one.
+
+While something is selected, the top bar shows these controls:
+
+| Control | What it does |
 |---|---|
-| Stop reminders | Cancels the repeating reminders on the selected entries, leaving the entries in place |
-| Clear selection | Deselects everything; nothing is changed |
+| ✕ on the left | Deselects everything. Nothing else changes. |
+| ♪ (tone) | Sets a tone for the selected group, channel or server post. Works with one entry selected. Needs [Channel control](settings.md#channel-control) to be set up, so it only appears when Pip-Board can reach that app's channels. |
+| ⊕ (new rule from this) | Opens a new rule for the selected entry's app. The rule has one branch that speaks notifications with the same title. Works with one entry selected. |
+| ✕ on the right (stop reminders) | Cancels the repeating reminders on the selected entries and dismisses them from DATA STREAM. |
 
-**Clear all** in the toolbar empties the Board in one go, after a confirmation prompt.
+Use **stop reminders** when something keeps alerting you and you are finished with it.
 
-"Stop reminders" is the one to reach for when something is nagging you but you still want it visible
-— it silences the reminder without pretending you've dealt with it.
+Stopping reminders does not delete the entry. Dismissed entries stay in today's timeline.
 
-Clearing cancels any reminders attached to those entries, so a cleared item won't come back later.
-Nothing is removed from the timeline — clearing marks entries dismissed rather than deleting them.
+### Delete all
+
+When nothing is selected, the top bar has a trash icon called **Delete all**.
+
+1. Tap the trash icon.
+2. A confirmation message appears.
+3. If you confirm, Pip-Board stops every repeating alert and **permanently deletes every stored notification**. This includes the timeline.
+
+You cannot undo this.
 
 ---
 
 ## Widget
 
-The alerts widget mirrors the Board to your home screen — live, without opening the app. It still
-appears in Android's widget picker under the app's former name, **Pip-Board Alerts**.
+The widget is called **Pip-Board Alerts** in Android's widget picker.
 
-It lists active entries and shows a count, tapping an entry opens the app, and it carries its own
-clear-all button which cancels reminders exactly like clearing inside the app does.
+- It shows your active entries, up to 15, and a count.
+- Tap an entry to open the app.
+- It has a **Clear All** button. This cancels the reminders and dismisses the entries, like **stop reminders** inside the app.
+- It updates whenever the Board changes.
 
-The widget follows your theme colour and updates whenever the Board changes.
+The widget follows your interface style:
+
+- Terminal and Datapad styles use your theme colour.
+- The Material style uses the phone's own colours, light or dark to match Android.
